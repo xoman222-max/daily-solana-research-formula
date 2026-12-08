@@ -1,0 +1,18 @@
+== Quiet Sunday — nothing moves, the loop still runs (2026-12-06) ==
+  BONK: score 0 (no signal) -> noise
+  JUP: score 0 (no signal) -> noise
+  PYTH: score 40 (volume_z>2+sentiment>20pts) -> WATCH
+  SOL: score 0 (no signal) -> noise
+  ALERTS: none — 07:30 UTC digest only (WATCH/noise).
+
+== Violent day — SOL dumps, whales exit, mint mania (2026-12-07) ==
+  BONK: score 45 (move>=5%+volume_z>2) -> WATCH
+  JUP: score 0 (no signal) -> noise
+  SOL: score 100 (move>=5%+volume_z>2+whale>$1M+mint_spike+sentiment>20pts) -> ACT
+  SUPPRESSED (max 3/day): SOL mint_spike
+  SUPPRESSED (max 3/day): SOL sentiment>20pts
+  ALERTS (3, deduped, max 3/day):
+    - SOL move>=5% score=100 -> Telegram + PagerDuty (cooldown 6h)
+    - SOL volume_z>2 score=100 -> Telegram + PagerDuty (cooldown 6h)
+    - SOL whale>$1M score=100 -> Telegram + PagerDuty (cooldown 6h)
+
